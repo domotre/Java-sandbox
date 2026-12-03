@@ -5,28 +5,25 @@ public class AgentSelector {
 
         Scanner input = new Scanner(System.in);
 
-        System.out.println("Do you prefer attacking or defending?");
-        String preference = input.nextLine();
+        System.out.println("What is more of your playstyle?");
 
-        System.out.println("Do you like healing? (yes/no)");
-        String healing = input.nextLine();
+        System.out.println("A. Aggressive");
+        System.out.println("B. Patient");
+        System.out.println("C. Supportive");
+        System.out.println("D. Strategic");
+        System.out.println("E. Flexible");
 
-        if (preference.equalsIgnoreCase("attacking")) {
-            if (healing.equalsIgnoreCase("yes")) {
-                System.out.println("You should play as Phoenix");
-            } else {
-                System.out.println("You should play as Jett");
-            }
-        } else if (preference.equalsIgnoreCase("defending")) {
-            if (healing.equalsIgnoreCase("yes")) {
-                System.out.println("You should play as Sage");
-            } else {
-                System.out.println("You should play as Cypher");
-            }
-        } else {
-            System.out.println("Invalid playstyle. Please try again.");
+        System.out.println("Enter your choice");
+        String playstyle = input.nextLine();
+
+        while (!playstyle.equalsIgnoreCase("A") && !playstyle.equalsIgnoreCase("B")
+                && !playstyle.equalsIgnoreCase("C") && !playstyle.equalsIgnoreCase("D")
+                && !playstyle.equalsIgnoreCase("E")) {
+
+            System.out.println("Try again");
+            playstyle = input.nextLine();
         }
-
+       
         input.close();
     }
-}
+} 
